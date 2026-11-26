@@ -15,7 +15,7 @@ export const lifetimePage = {
 			{ label: "Project", value: "Lifetime" },
 			{ label: "Kind", value: "Windows and Linux software" },
 			{ label: "Status", value: "Pilot deployments" },
-			{ label: "Public version", value: "1.2.0" },
+			{ label: "Public version", value: "1.2.1" },
 			{ label: "Licence", value: "GPL-3.0, open source" },
 			{ label: "Partner", value: "COBACOM", href: "https://www.cobacom.com/vi" },
 			{ label: "Code", value: "On GitHub", href: "https://github.com/jpl-innovation/Lifetime" },
