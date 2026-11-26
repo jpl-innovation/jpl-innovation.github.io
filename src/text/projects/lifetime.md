@@ -31,7 +31,7 @@ It speaks Vietnamese and English, and comes in two styles (Glass and Classic) wi
 - The device list has status chips, a 24-hour online timeline, and CPU and RAM trends.
 - Each device has its own page: its hardware (CPU, RAM, disks with capacity bars, battery), an activity and health summary, and its events.
 - Alert rules, expected-online hours, maintenance windows, an incident list with acknowledge, and email alerts over secure SMTP (STARTTLS). An optional HTTPS webhook can feed chat tools through a bridge.
-- Monthly availability reports as PDF and CSV, for one computer, a group or the whole site, keeping awake time, availability and Unknown time apart.
+- Availability reports for a month or any other dates (up to 10 years at once, compared with the period before) as PDF and CSV, for one computer, a group or the whole site, keeping awake time, availability and Unknown time apart.
 - Network checks for printers, routers and websites (ping, TCP port, HTTP), with nothing installed on them.
 
 ![A device's page on Lifetime Server: its hardware, activity, health and events](/assets/lifetime/server-device.webp)
@@ -60,6 +60,17 @@ Lifetime is built to be trusted with a whole school or office. Every protection 
 
 Each computer's owner or user chooses what to share with sharing switches, and nothing beyond that is sent. Lifetime never records screens, keystrokes, browsing or file contents: only awake time, device health and hardware information. All the data stays on the customer's own server, on their own network. There is no cloud service.
 
+## New in version 1.3.0
+
+Released on 27 November 2026. It adds:
+
+- **Uptime and downtime for any dates**: choose today, the last 7 or 30 days, a month, a year, the last 5 years or your own dates, and see time awake, asleep, off and unknown, with the restarts, shutdowns and unexpected stops (a crash or power loss) and what restarted the computer. Days with no record are shown as unknown, never zero. The history comes from the Windows System log and its archives, or the Linux journal and login records, and daily awake totals are now kept for 10 years.
+- **Uptime on the server**: one date range, up to 10 years at once, for a computer's awake time, the fleet totals, the Energy page and reports. Each computer has its uptime and downtime with its availability in expected hours, and the Overview has uptime bars for the whole fleet: one row per computer, one bar per day, coloured by availability. Reports compare each number with the period before.
+- **Finding connection problems**: Diagnose connection on a computer and Self check on the server go through each step of connecting and say what to do when one fails. Copy diagnostics copies the details with codes and passwords masked.
+- **Easier to install and remove**: an uninstaller in Windows' Installed apps, the Lifetime Server dashboard in the Linux app menu, and version information in every Windows program.
+- **A small Rust accelerator** in the server for the fleet uptime bars and availability, with exactly the same results as the Python version, which takes over if it ever fails.
+- **Fixes**: the tracker no longer loses time when it cannot save, and an unexpected error no longer closes the desktop app.
+
 ## New in version 1.2.0
 
 Released on 17 November 2026. It adds:
@@ -75,4 +86,4 @@ Released on 17 November 2026. It adds:
 
 ## Where it is now
 
-The current public version is 1.2.1, released on 19 November 2026. It fixes connecting computers to a server: Linux computers now find their server, a server can be reached by its IP address when its name cannot be looked up, and Lifetime Server installs on Windows Server without Python. Pilot deployments, with testing on real customer machines in progress. The server runs on Windows Server, a Windows 10/11 PC or Linux; the computers run Windows 10/11 or Linux. The Linux versions are new in 1.2.0: they have been tested in containers on 11 distributions, not yet on real customer machines. [Downloads and user guides in English and Vietnamese](https://github.com/jpl-innovation/Lifetime/releases/latest) are on GitHub.
+The current public version is 1.3.0, released on 27 November 2026; it has passed the automated tests but had not yet been tried on real computers when it came out. Version 1.2.1, released on 19 November 2026, fixed connecting computers to a server: Linux computers now find their server, a server can be reached by its IP address when its name cannot be looked up, and Lifetime Server installs on Windows Server without Python. Pilot deployments, with testing on real customer machines in progress. The server runs on Windows Server, a Windows 10/11 PC or Linux; the computers run Windows 10/11 or Linux. The Linux versions are new in 1.2.0: they have been tested in containers on 11 distributions, not yet on real customer machines. [Downloads and user guides in English and Vietnamese](https://github.com/jpl-innovation/Lifetime/releases/latest) are on GitHub.

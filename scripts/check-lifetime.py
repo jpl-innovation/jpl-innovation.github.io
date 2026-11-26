@@ -221,7 +221,7 @@ def check_facts(browser):
     report = cl.report
     page = open_page(browser, "dark")
     text = page.evaluate("document.querySelector('main').innerText")
-    report("New in version 1.2.0" in text and "The current public version is 1.2.1" in text, "1.2.1 is the public version and 1.2.0's additions are listed")
+    report("New in version 1.3.0" in text and "New in version 1.2.0" in text and "The current public version is 1.3.0" in text, "1.3.0 is the public version and the additions of 1.3.0 and 1.2.0 are listed")
     report("COBACOM" in text and "[CHECK]" not in text, "COBACOM is the partner; no [CHECK] shows")
     report("A simulation of the Lifetime Server interface" in text, "the demo says plainly that it is a simulation")
     page.close()
